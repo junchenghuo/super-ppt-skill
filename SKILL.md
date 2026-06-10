@@ -1,147 +1,143 @@
 ---
 name: super-ppt
-description: Enterprise technical PPT generation skill for architecture diagrams, flowcharts, state machines, swimlanes, risk matrices, project handoffs, annual summaries, and architecture reviews. Use when creating or improving technical presentations that require native editable PPTX shapes, structured diagrams, formal enterprise themes, visual QA, and PowerPoint validation.
+description: 企业技术 PPT 生成技能。支持架构图、流程图、状态机、泳道图、风险矩阵、项目交付汇报、年度总结、架构评审等场景。生成原生可编辑 PPTX，包含结构化图表、企业级主题、自动校验与视觉 QA。
 ---
 
-# SuperPPT - Enterprise Technical PPT Skill
+# SuperPPT — 企业技术 PPT 生成技能
 
-## Quick Reference
+## 快速索引
 
-| Task | Guide |
-|------|-------|
-| Build outline and storyline | Read [references/storyline-planning.md](references/storyline-planning.md) |
-| Select slide types | Read [references/slide-types.md](references/slide-types.md) |
-| Build technical diagrams | Read [references/technical-diagrams.md](references/technical-diagrams.md) |
-| Build architecture diagrams | Use adjacent Skill `../arch-diag-skill/` first |
-| Extract/apply visual style | Read [references/design-system.md](references/design-system.md) |
-| Run quality checks | Read [references/quality-checklist.md](references/quality-checklist.md) |
-| Analyze reference template | `python3 scripts/analyze_pptx_style.py <file.pptx>` |
-| Validate output | `python3 scripts/validate_pptx.py <output.pptx>` |
-| Register architecture asset | `python3 scripts/register_arch_asset.py <diagram.html> --manifest <manifest.json>` |
+| 任务 | 参考 |
+|------|------|
+| 制定大纲和故事线 | [references/storyline-planning.md](references/storyline-planning.md) |
+| 选择页型 | [references/slide-types.md](references/slide-types.md) |
+| 构建技术图表 | [references/technical-diagrams.md](references/technical-diagrams.md) |
+| 构建架构图 | 先用相邻 Skill `../arch-diag-skill/` |
+| 抽取/应用视觉风格 | [references/design-system.md](references/design-system.md) |
+| 质量检查清单 | [references/quality-checklist.md](references/quality-checklist.md) |
+| 分析参考模板 | `python3 scripts/analyze_pptx_style.py <file.pptx>` |
+| 校验输出 | `python3 scripts/validate_pptx.py <output.pptx>` |
+| 注册架构图资产 | `python3 scripts/register_arch_asset.py <diagram.html> --manifest <manifest.json>` |
 
-## Core Workflow
+## 核心工作流
 
-Follow the same order a human presentation designer would use: content first, structure second, visual style last. Do not start from a template or theme before the storyline and slide plan are clear.
+遵循人类设计师的工作顺序：**内容先行，结构其次，视觉风格最后**。禁止在故事线和页面计划明确之前就选模板。
 
-### Step 1: Analyze Source Content
+### Step 1: 分析源内容
 
-1. Read the user's source document, outline, Markdown, or existing deck.
-2. Identify audience, purpose, decision context, core message, constraints, and expected depth.
-3. Extract raw material into reusable content blocks: claims, facts, architecture, flows, risks, metrics, decisions, examples, and conclusions.
+1. 阅读用户提供的源文档、大纲、Markdown 或已有 PPT。
+2. 识别听众、目的、决策背景、核心主张、约束条件、期望深度。
+3. 提取原始素材为可复用内容块：论点、事实、架构、流程、风险、指标、决策、案例、结论。
 
-### Step 2: Build Storyline Outline
+### Step 2: 构建故事线大纲
 
-Create a deck-level storyline before choosing styles:
+在选择风格之前，先形成 Deck 级故事线：
 
-1. Define the one-sentence main message.
-2. Group source material into chapters.
-3. Give each chapter a clear narrative role: context, problem, architecture, implementation, risk/control, roadmap, conclusion.
-4. Draft the slide list with one key takeaway per slide.
-5. If the chapter structure is uncertain or the deck is high-stakes, ask the user to confirm the outline before generating slides.
+1. 定义一句话核心结论。
+2. 将素材分组为章节。
+3. 为每章赋予明确叙事角色：背景、问题、架构、实现、风险/控制、路线图、结论。
+4. 起草页面列表，每页只有一个关键 takeaway。
+5. 如果章节结构不确定或 PPT 重要性高，先请用户确认大纲再生成。
 
-Read [references/storyline-planning.md](references/storyline-planning.md) for the required outline format.
+详见 [references/storyline-planning.md](references/storyline-planning.md)。
 
-### Step 3: Assign Slide Types and Visual Evidence
+### Step 3: 分配页型与视觉证据
 
-Assign each slide to a slide type from [references/slide-types.md](references/slide-types.md):
+为每页分配页型（参考 [references/slide-types.md](references/slide-types.md)）：
 
-- Architecture content → Architecture Diagram
-- Sequential process → Flow/Pipeline
-- State transitions → State Machine
-- Multi-actor process → Swimlane
-- Risk/defense layers → Risk Matrix
-- Before/After or options → Comparison
-- Metrics → Stats Callout
-- Summary/Action items → Conclusion
+| 内容类型 | 页型 |
+|----------|------|
+| 系统架构/组件/模块 | Architecture Diagram |
+| 顺序流程/步骤/管道 | Flow/Pipeline |
+| 状态/生命周期/转换 | State Machine |
+| 多角色协作/交接 | Swimlane |
+| 风险/防线/安全等级 | Risk Matrix |
+| 对比/迁移/前后 | Comparison |
+| 指标/KPI/数据 | Stats Callout |
+| 总结/建议/下一步 | Conclusion |
 
-For every slide, decide the primary visual object before deciding the final theme: architecture image, native diagram, table, comparison, timeline, screenshot, chart, or cards.
+每页先确定主视觉对象（架构图、原生图表、表格、对比、时间线、截图、卡片），再决定最终主题。
 
-If any section requires a complex enterprise architecture diagram, use `../arch-diag-skill/` before building the slide. SuperPPT is responsible for the deck; `arch-diag-skill` is responsible for architecture diagram layout quality.
+如果某节需要复杂企业架构图，先用 `../arch-diag-skill/` 设计和校验，SuperPPT 负责整副 Deck，arch-diag-skill 负责架构图布局质量。
 
-### Step 4: Extract or Select Visual Style
+### Step 4: 抽取或选择视觉风格
 
-Only after the outline, chapter structure, and slide types are fixed, choose or extract the visual style.
+**只在大纲、章节、页型全部确定后**，才进入风格阶段。
 
-If user provides a reference `.pptx`, run `python3 scripts/analyze_pptx_style.py <ref.pptx>` to extract slide count, colors, fonts, shape types, and media usage. Use the result as a style reference, not as the source of content structure.
+如果用户提供参考 `.pptx`，运行 `python3 scripts/analyze_pptx_style.py <ref.pptx>` 抽取颜色、字体、形状、媒体用法。只做风格参考，不影响内容结构。
 
-If no reference deck is provided, select one built-in theme:
+如果没有参考模板，选择内置主题：
 
-| Theme | When to Use |
-|-------|------------|
-| `enterprise-heavy` | Screenshots/evidence, formal report, annual summary, leadership/customer audience |
-| `ai-consulting-clean` | Pure text/markdown input, architecture review, technical proposal, migration plan |
+| 主题 | 适用场景 |
+|------|----------|
+| `enterprise-heavy` | 有截图/证据、正式汇报、年度总结、面向领导/客户 |
+| `ai-consulting-clean` | 纯文本/Markdown 输入、架构评审、技术方案、迁移计划 |
 
-Theme JSON files live in `assets/themes/`.
+主题 JSON 位于 `assets/themes/`。
 
-### Step 5: Generate PPTX
+### Step 5: 生成 PPTX
 
-Use `pptxgenjs` and keep diagrams native-editable.
+首选引擎：`python-pptx`。保持图表原生可编辑。
 
-For architecture slides:
+架构图页的处理：
 
-1. Use `../arch-diag-skill/` to design and validate the architecture diagram as `HTML + SVG`.
-2. Inspect the diagram preview for flow direction, spacing, icon/text collisions, and grid alignment.
-3. If the user requires fully editable PPT content, recreate the diagram with native PPT shapes using the architecture diagram as the blueprint.
-4. If the user prioritizes visual fidelity or time, export the architecture diagram to PNG and embed it as an image, but clearly mention that the embedded architecture diagram itself is not native-editable.
-5. Do not invent a separate architecture layout inside SuperPPT when `arch-diag-skill` can handle it.
-6. Use `scripts/register_arch_asset.py` to record architecture diagram source files that must travel with the PPT.
+1. 用 `../arch-diag-skill/` 设计并校验架构图（HTML + SVG）。
+2. 检查预览：方向、间距、图标/文字碰撞、网格对齐。
+3. **Mode A（原生形状）**：如果用户要求完全可编辑，用原生 PPT 形状重绘架构图。
+4. **Mode B（PNG 嵌入）**：如果优先视觉保真或时间紧，导出 PNG 嵌入，但需注明架构图本身不可编辑。
+5. 不要在 SuperPPT 内部另搞一套架构布局——交给 arch-diag-skill。
+6. 用 `scripts/register_arch_asset.py` 记录必须随 PPT 一起交付的架构图源文件。
 
-Hard rules:
+硬规则：
 
-- All diagrams must be editable PPT shapes: `rect`, `roundRect`, `ellipse`, `line`, arrows.
-- Do not paste screenshots of diagrams unless the user explicitly asks for image-only output.
-- At least 60% of content slides should contain structured graphics.
-- Never repeat the same layout 3 times consecutively.
-- Use the selected theme's fonts, colors, and spacing.
+- 所有图表必须是可编辑 PPT 形状：`rect`、`roundRect`、`ellipse`、`line`、箭头。
+- 除非用户明确要求 image-only，否则不贴截图。
+- 内容页中至少 60% 包含结构化图表。
+- 禁止连续 3 页相同布局。
+- 使用所选主题的字体、颜色、间距。
 
-### Step 6: Validate
-
-Run:
+### Step 6: 校验
 
 ```bash
 python3 scripts/validate_pptx.py <output.pptx>
 ```
 
-Checks include:
+检查项：
+- 页数与占位文本
+- 主题和字体一致性
+- 幻灯片尺寸
+- 原生形状是否存在
+- 空白或异常文本
 
-- Slide count and placeholder text
-- Basic theme and font consistency
-- Slide dimensions
-- Presence of native shapes
-- Empty or suspicious text
+### Step 7: 视觉 QA
 
-### Step 7: Visual QA
-
-Generate thumbnails and inspect visually:
+生成缩略图并目视检查：
 
 ```bash
 qlmanage -t -s 1920 -o /tmp/super-ppt-preview/ <output.pptx>
 ```
 
-Fix overlaps, text truncation, crowded diagrams, inconsistent spacing, and poor visual hierarchy before reporting completion.
+修复：重叠、文字截断、图表过密、间距不一致、视觉层次紊乱。确认无问题后才报告完成。
 
-## Quality Red Lines
+## 质量红线
 
-- No bullet-only architecture slides.
-- No image-only diagrams when native PPT shapes are expected.
-- No same-layout repetition 3+ times in a row.
-- No text overflow or clipped labels.
-- No unvalidated output.
-- No `oval` shape in pptxgenjs; use `ellipse`.
-- No theme-first generation: never choose a template and then force content into it before outline and slide-type planning.
+- 禁止纯项目符号的架构页。
+- 需要原生形状时禁止贴图。
+- 禁止连续 3 页相同布局。
+- 禁止文字溢出或标签截断。
+- 禁止未经校验就交付。
+- 禁止模板先行：绝不先选模板再往里塞内容。
 
-## Dependencies
+## 依赖
 
-- `pptxgenjs` for PPTX generation.
-- `python3` standard library for included validation scripts.
-- Optional: `python-pptx` for richer analysis if available.
-- Optional: `markitdown` for extracting text from decks.
-- macOS `qlmanage` for preview thumbnails.
-- Adjacent Skill: `/Users/imac/midCreate/agentSys/V1/Skill/arch-diag-skill/` for enterprise architecture diagrams.
+- `python-pptx` >= 1.0（首选生成引擎）
+- `python3` 标准库（校验脚本）
+- 可选：`markitdown`（从已有 PPT 提取文本）
+- macOS `qlmanage`（预览缩略图）
+- 相邻 Skill：`../arch-diag-skill/`（企业架构图）
 
-## File Locations
+## 文件位置
 
-- Skill home: `/Users/imac/midCreate/agentSys/V1/Skill/super-ppt-skill/`
-- Architecture diagram Skill: `/Users/imac/midCreate/agentSys/V1/Skill/arch-diag-skill/`
-- Recommended temp workdir: `/var/folders/kc/npm3sryx38sc7sg3kdgtfp780000gn/T/opencode/`
-- Recommended output dir: `/tmp/super-ppt-output/`
+- Skill 主目录：`/Users/imac/midCreate/agentSys/V1/Skill/super-ppt-skill/`
+- 架构图 Skill：`/Users/imac/midCreate/agentSys/V1/Skill/arch-diag-skill/`
+- 推荐临时目录：`/tmp/super-ppt-output/`
