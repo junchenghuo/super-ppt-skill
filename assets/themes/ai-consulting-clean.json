@@ -1,0 +1,29 @@
+{
+  "name": "ai-consulting-clean",
+  "colors": {
+    "primary": "214E8A",
+    "secondary": "2E75B6",
+    "accent": "E0B04B",
+    "background": "F8FBFF",
+    "surface": "D6DEE8",
+    "text": "1F2937",
+    "muted": "5A6B7D",
+    "success": "56A36C"
+  },
+  "fonts": {
+    "title": "Microsoft YaHei",
+    "body": "Microsoft YaHei",
+    "code": "Consolas"
+  },
+  "sizes": {
+    "title": 36,
+    "subtitle": 22,
+    "body": 14,
+    "caption": 10
+  },
+  "spacing": {
+    "margin": 0.5,
+    "gap": 0.3,
+    "cardPadding": 0.18
+  }
+}

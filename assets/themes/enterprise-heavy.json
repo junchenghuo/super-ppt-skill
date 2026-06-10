@@ -1,0 +1,29 @@
+{
+  "name": "enterprise-heavy",
+  "colors": {
+    "primary": "7030A0",
+    "secondary": "1F4E79",
+    "accent": "ED7D31",
+    "background": "FFFFFF",
+    "surface": "F4F6FA",
+    "text": "1A1A1A",
+    "muted": "666666",
+    "success": "56A36C"
+  },
+  "fonts": {
+    "title": "Microsoft YaHei",
+    "body": "Microsoft YaHei",
+    "code": "Consolas"
+  },
+  "sizes": {
+    "title": 34,
+    "subtitle": 20,
+    "body": 13,
+    "caption": 10
+  },
+  "spacing": {
+    "margin": 0.5,
+    "gap": 0.35,
+    "cardPadding": 0.18
+  }
+}
